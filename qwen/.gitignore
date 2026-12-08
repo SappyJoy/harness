@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.playwright-mcp/
+node_modules/
+.qwen/
+# the extension installer's temp copy of the plugin, leaked into the cwd on refresh
+plugin[0-9a-f][0-9a-f]*/

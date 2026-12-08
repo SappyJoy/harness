@@ -1,0 +1,91 @@
+{
+  "basedpyright": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "basedpyright-langserver",
+      "--stdio"
+    ],
+    "extensionToLanguage": {
+      ".py": "python",
+      ".pyi": "python"
+    },
+    "settings": {
+      "basedpyright": {
+        "analysis": {
+          "typeCheckingMode": "standard"
+        }
+      }
+    }
+  },
+  "vtsls": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "vtsls",
+      "--stdio"
+    ],
+    "extensionToLanguage": {
+      ".ts": "typescript",
+      ".tsx": "typescriptreact",
+      ".mts": "typescript",
+      ".cts": "typescript",
+      ".js": "javascript",
+      ".jsx": "javascriptreact",
+      ".mjs": "javascript",
+      ".cjs": "javascript"
+    }
+  },
+  "clangd": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "clangd"
+    ],
+    "extensionToLanguage": {
+      ".c": "c",
+      ".h": "c",
+      ".cc": "cpp",
+      ".cpp": "cpp",
+      ".cxx": "cpp",
+      ".hh": "cpp",
+      ".hpp": "cpp",
+      ".hxx": "cpp"
+    }
+  },
+  "gopls": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "gopls"
+    ],
+    "extensionToLanguage": {
+      ".go": "go"
+    }
+  },
+  "rust-analyzer": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "rust-analyzer"
+    ],
+    "extensionToLanguage": {
+      ".rs": "rust"
+    }
+  },
+  "lua-language-server": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "lua-language-server"
+    ],
+    "extensionToLanguage": {
+      ".lua": "lua"
+    }
+  },
+  "bash-language-server": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/libexec/mason",
+    "args": [
+      "bash-language-server",
+      "start"
+    ],
+    "extensionToLanguage": {
+      ".sh": "shellscript",
+      ".bash": "shellscript"
+    }
+  }
+}

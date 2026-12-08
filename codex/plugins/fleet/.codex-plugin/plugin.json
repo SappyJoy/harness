@@ -1,0 +1,7 @@
+{
+  "name": "fleet",
+  "description": "Machine inventory, live status, routing rules, and file-copy guard for the user's fleet.",
+  "version": "0.2.0",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

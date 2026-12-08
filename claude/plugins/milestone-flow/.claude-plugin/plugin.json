@@ -1,0 +1,15 @@
+{
+  "name": "milestone-flow",
+  "version": "0.17.0",
+  "description": "Short roadmap, milestones Claude works through on its own, review gates, and an Inbox for steering at any time",
+  "author": {
+    "name": "SappyJoy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roadmap",
+    "milestones",
+    "inbox",
+    "review"
+  ]
+}

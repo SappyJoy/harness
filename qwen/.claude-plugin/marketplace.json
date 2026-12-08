@@ -1,0 +1,24 @@
+{
+  "name": "harness-qwen",
+  "description": "Qwen Code plugins: milestone-flow, fleet template, and mason-lsp",
+  "owner": {
+    "name": "SappyJoy"
+  },
+  "plugins": [
+    {
+      "name": "milestone-flow",
+      "source": "./plugins/milestone-flow",
+      "description": "Short roadmap, milestones Qwen works through on its own, review gates, and an Inbox for steering at any time"
+    },
+    {
+      "name": "fleet",
+      "source": "./plugins/fleet",
+      "description": "Your machines in one list (~/.config/fleet/fleet.toml): session-start routing note, `fleet status`, and file-copy guard"
+    },
+    {
+      "name": "mason-lsp",
+      "source": "./plugins/mason-lsp",
+      "description": "Code intelligence from the language servers nvim's mason already installed: definitions, references, callers, and diagnostics"
+    }
+  ]
+}

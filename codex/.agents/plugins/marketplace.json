@@ -1,0 +1,56 @@
+{
+  "name": "harness-codex",
+  "interface": {
+    "displayName": "Harness Codex Plugins"
+  },
+  "plugins": [
+    {
+      "name": "milestone-flow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/milestone-flow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "fleet",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fleet"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "coding-principles",
+      "source": {
+        "source": "local",
+        "path": "./plugins/coding-principles"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "mason-lsp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mason-lsp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

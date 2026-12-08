@@ -1,0 +1,9 @@
+#!/bin/sh
+# One launcher per server so each has a distinct `command` (0.x names a server by its
+# command string and dedupes by name) and passes the admission probe: 0.x runs
+# `command --version` with no args and admits the server only on a non-127 exit. The
+# real launch passes the binary as $1 (see .lsp.json args) straight to the resolver.
+if [ "$#" -eq 1 ] && [ "$1" = "--version" ]; then
+    exit 0
+fi
+exec "$(dirname "$0")/mason" "$@"

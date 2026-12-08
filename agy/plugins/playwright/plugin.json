@@ -1,0 +1,9 @@
+{
+  "name": "playwright",
+  "displayName": "Playwright",
+  "version": "0.1.0",
+  "description": "Browser automation and screenshot MCP server (@playwright/mcp) for checking local pages and review gates.",
+  "author": {
+    "name": "SappyJoy"
+  }
+}

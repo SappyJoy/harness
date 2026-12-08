@@ -1,0 +1,7 @@
+{
+  "name": "milestone-flow",
+  "description": "Roadmaps, milestones, Inbox steering, result reviews, and project notes for long Codex projects.",
+  "version": "0.2.0",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

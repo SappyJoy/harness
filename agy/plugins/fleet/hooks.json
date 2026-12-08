@@ -1,0 +1,25 @@
+{
+  "fleet-note": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/note.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "fleet-copy-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

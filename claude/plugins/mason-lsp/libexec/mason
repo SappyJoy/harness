@@ -1,0 +1,16 @@
+#!/bin/sh
+# Start a language server that nvim's mason installed; fall back to PATH.
+# Usage: mason <server-binary> [args...]
+# MASON_BIN overrides the directory; otherwise it's nvim's data dir/mason/bin,
+# the same place nvim looks (XDG_DATA_HOME and NVIM_APPNAME are honoured).
+name=$1
+shift
+dir=${MASON_BIN:-${XDG_DATA_HOME:-$HOME/.local/share}/${NVIM_APPNAME:-nvim}/mason/bin}
+if [ -x "$dir/$name" ]; then
+    exec "$dir/$name" "$@"
+fi
+if command -v "$name" >/dev/null 2>&1; then
+    exec "$name" "$@"
+fi
+echo "mason-lsp: $name is in neither $dir nor PATH; install it with :MasonInstall in nvim" >&2
+exit 127

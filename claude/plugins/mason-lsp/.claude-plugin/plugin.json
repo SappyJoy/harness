@@ -1,0 +1,15 @@
+{
+  "name": "mason-lsp",
+  "version": "0.2.0",
+  "description": "Code intelligence from the language servers nvim's mason already installed: Python, TypeScript and JavaScript, C and C++, Go, Rust, Lua, shell",
+  "author": {
+    "name": "SappyJoy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "lsp",
+    "mason",
+    "nvim",
+    "code-intelligence"
+  ]
+}

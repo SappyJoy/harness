@@ -1,0 +1,9 @@
+{
+  "name": "preferences",
+  "displayName": "Personal Preferences",
+  "version": "0.2.0",
+  "description": "Global coding principles, git workflow, static HTML report rules, and workstation productivity rules.",
+  "author": {
+    "name": "SappyJoy"
+  }
+}

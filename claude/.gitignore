@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+bench/review-effort/runs/
+.playwright-mcp/

@@ -1,0 +1,7 @@
+{
+  "name": "mason-lsp",
+  "description": "On-demand symbol definitions, references, hover, and callers through nvim's Mason language servers.",
+  "version": "0.2.0",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

@@ -1,0 +1,90 @@
+# Fleet configuration template.
+# Copy to ~/.config/fleet/fleet.toml (or point FLEET_LIST at another path) and edit to match
+# your own machines. Keep SSH keys and private host addresses in ~/.ssh/config; `ways` name
+# your SSH config aliases.
+#
+# Entry fields:
+#   hostnames   what `hostname` prints on that machine (matched case-insensitively, short name)
+#   os          "linux", "macos", or "windows"
+#   about       short hardware/OS description
+#   gpus        GPU summary (or "none")
+#   ram, disk   rough capacity notes
+#   owner       "yours", "shared", etc.
+#   for         primary role of the machine
+#   prefer      when sessions should pick this machine over the current one ("for ...")
+#   serves      optional HTTP services timed by `fleet.py status` on LAN machines
+#   rules       per-machine rules printed in the SessionStart note
+#   lan_only    true if only reachable on a local network
+#   host_key    optional SSH public host key (`ssh-keyscan <addr>`) for dynamic-IP LAN discovery
+#   addresses   known LAN addresses tried first before sweeping the local /24
+#   ways        SSH ways in order to try: { ssh = "alias", files = true|false, via = "...", login = true|false }
+
+house_rules = [
+  "On shared GPU hosts, use one GPU at a time unless the others are idle (`nvidia-smi`), and cap RAM.",
+  "Confirm with the user before copying archives larger than 20 GB.",
+  "Do not install packages or change settings on shared machines without asking first.",
+  "Never copy files over a way marked `files = false`; use a `files = true` way instead.",
+]
+
+[machines.workstation]
+hostnames = ["my-workstation"]
+os = "linux"
+about = "primary Linux desktop"
+gpus = "1x GPU 16 GB"
+ram = "32 GB"
+disk = "500 GB free"
+owner = "yours"
+for = "daily development and local runs; GPU and heavy-RAM jobs go through `heavy`"
+rules = ["Run GPU and high-RAM jobs through `heavy`"]
+ways = [
+  { ssh = "workstation", files = true, via = "direct SSH" },
+]
+
+[machines.gpu-box]
+hostnames = ["gpu-box-01"]
+os = "linux"
+about = "shared Linux training server (CUDA, tmux)"
+gpus = "2x GPU 16 GB"
+ram = "128 GB"
+disk = "1 TB free"
+owner = "shared team host"
+for = "model training and multi-GPU workloads"
+prefer = "for heavy training when the local machine has no GPU or its queue is busy"
+rules = [
+  "Pick an idle GPU with CUDA_VISIBLE_DEVICES and run long jobs detached in tmux",
+  "Download public weights directly on the server rather than copying through a tunnel",
+]
+ways = [
+  { ssh = "gpu-box", files = true, via = "direct SSH" },
+  { ssh = "gpu-box-jump", files = false, via = "metered jump host (commands only)" },
+]
+
+[machines.jump-host]
+hostnames = []
+os = "linux"
+about = "small relay VPS for SSH access"
+gpus = "none"
+owner = "yours"
+for = "lightweight SSH commands and tunneling only; never bulk file copies"
+rules = ["Never transfer large files through this host"]
+ways = [
+  { ssh = "jump-host", files = false, via = "metered relay", login = false },
+]
+
+# Optional: a LAN machine whose IP changes across networks (discovered by SSH host key).
+# [machines.lan-node]
+# hostnames = ["lan-node"]
+# os = "linux"
+# about = "local inference node on the LAN"
+# gpus = "1x GPU 24 GB"
+# owner = "team LAN host"
+# for = "low-latency local model serving"
+# lan_only = true
+# host_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleReplaceWithRealHostKey"
+# addresses = ["192.0.2.10"]
+# serves = [
+#   { name = "model-api", port = 8000, request = "GET /health", model_key = "model" },
+# ]
+# ways = [
+#   { ssh = "user@lan-node", files = true, via = "local network (resolved by host key)" },
+# ]

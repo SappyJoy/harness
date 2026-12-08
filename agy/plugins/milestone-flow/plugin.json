@@ -1,0 +1,9 @@
+{
+  "name": "milestone-flow",
+  "displayName": "Milestone Flow",
+  "version": "0.18.0",
+  "description": "Short roadmap, milestones the agent works through on its own, review gates, human-facing project book, project notes, think-first briefs, and an Inbox for steering at any time.",
+  "author": {
+    "name": "SappyJoy"
+  }
+}

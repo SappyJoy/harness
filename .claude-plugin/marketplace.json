@@ -1,0 +1,24 @@
+{
+  "name": "harness",
+  "description": "Multi-harness coding agent plugins (Claude Code snapshot): milestone-flow, fleet template, and mason-lsp",
+  "owner": {
+    "name": "SappyJoy"
+  },
+  "plugins": [
+    {
+      "name": "milestone-flow",
+      "source": "./claude/plugins/milestone-flow",
+      "description": "Short roadmap, milestones Claude works through on its own, review gates, and an Inbox for steering at any time"
+    },
+    {
+      "name": "fleet",
+      "source": "./claude/plugins/fleet",
+      "description": "Your machines in one list (~/.config/fleet/fleet.toml): session-start routing note, `fleet status`, and file-copy guard"
+    },
+    {
+      "name": "mason-lsp",
+      "source": "./claude/plugins/mason-lsp",
+      "description": "Code intelligence from the language servers nvim's mason already installed: Python, TypeScript/JavaScript, C/C++, Go, Rust, Lua, shell"
+    }
+  ]
+}

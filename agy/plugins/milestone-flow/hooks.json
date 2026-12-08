@@ -1,0 +1,78 @@
+{
+  "milestone-flow-inbox": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/inbox_watch.py",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/inbox_watch.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "milestone-flow-heavy-hint": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/heavy_hint.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "milestone-flow-brief-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/brief_gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "milestone-flow-orchestrator-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/orchestrator_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "milestone-flow-command-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/command_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "milestone-flow-startup": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/model_profile.py hook",
+        "timeout": 10
+      }
+    ]
+  }
+}

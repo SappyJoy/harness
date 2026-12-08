@@ -1,0 +1,7 @@
+{
+  "name": "coding-principles",
+  "description": "Concise coding principles delivered to Codex sessions.",
+  "version": "0.2.0",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

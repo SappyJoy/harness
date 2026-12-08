@@ -1,0 +1,15 @@
+{
+  "name": "fleet",
+  "version": "0.1.0-qwen0x.1",
+  "description": "Your machines in one list: every session knows which one it runs on, how to reach the others and their house rules; `fleet status` shows who is up now (ported from the Claude toolkit; see PORTING.md)",
+  "author": {
+    "name": "SappyJoy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fleet",
+    "ssh",
+    "gpu",
+    "machines"
+  ]
+}

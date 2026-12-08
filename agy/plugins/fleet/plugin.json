@@ -1,0 +1,9 @@
+{
+  "name": "fleet",
+  "displayName": "Fleet",
+  "version": "0.1.0",
+  "description": "Your machines in one list: every session knows which one it runs on, how to reach the others and their house rules; `fleet status` shows who is up now.",
+  "author": {
+    "name": "SappyJoy"
+  }
+}
