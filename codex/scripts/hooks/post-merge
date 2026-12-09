@@ -4,5 +4,5 @@ set -eu
 root=$(git rev-parse --show-toplevel)
 branch=$(git branch --show-current)
 if [ "$branch" = main ]; then
-    sh "$root/scripts/install.sh"
+    sh "$root/codex/scripts/install.sh"
 fi

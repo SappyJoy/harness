@@ -1,6 +1,6 @@
 ---
 name: think
-description: Think a problem through with the user before any code or plan. Interviews them one question at a time, delegates parallel research meanwhile, and writes a brief with assumptions, rival explanations, and rejected options; a hard choice gets a local page.
+description: Think a problem through with the user before any code or plan. Interviews them one question at a time, delegates parallel research (`think-context`, `think-research`) meanwhile, and writes a brief with assumptions, rival explanations, and rejected options; a hard choice gets a local page.
 ---
 
 # Think first
@@ -9,7 +9,7 @@ Read the [layout reference](../../references/layout.md) and the relevant project
 unless they are already in context.
 
 This needs the user, so it runs only in the main session, never in `milestone-runner`.
-A runner that meets an open question from a brief puts it under **Waiting on you**; it
+A runner that meets an open `UNKNOWN` from a brief puts it under **Waiting on you**; it
 never invents the answer.
 
 The aim is the user's own understanding, not a spec. Questions are neutral, the user's
@@ -17,8 +17,8 @@ guess comes before yours, and nothing here sounds more sure than the evidence. B
 authorized implementation only after the research, interview, brief, and roadmap steps
 are complete — even when the original request includes implementation.
 
-While a runner works in this checkout, interview and research as usual, but write and
-commit the brief only after it reports.
+While a `milestone-runner` works in this checkout, interview and research as usual, but
+write and commit the brief only after it reports.
 
 ## 1. Draft what a plan needs
 
@@ -27,15 +27,15 @@ commit the brief only after it reports.
    question; add another `think-research` agent for each independent open question when
    warranted, and tell the user what they are checking. If delegation is unavailable,
    report it and do the research directly. Meanwhile search `.agent/archive/` and
-   `.agent/decisions.md` for the problem's key words; what earlier milestones learned
-   (dead ends, numbers) goes into the brief's **Checked**, with the milestone id, and
-   fills slots the interview would otherwise ask.
+   `.agent/decisions.md` in the working tree for key words; what earlier milestones
+   learned (dead ends, numbers) goes into the brief's **Checked**, with the milestone id,
+   and fills slots the interview would otherwise ask.
 2. From the problem and context, list what a plan needs, one line each, with `UNKNOWN`
    where nothing known fills it: the target, the unit, the metric and the bar it must
    pass, who uses the result, the constraints, what exists, and why now. Merge
-   near-duplicates and rank the slots by what changes the plan most; the interview
-   covers the top ones, and the rest stay `UNKNOWN` in the brief. Rival explanations and
-   the pre-mortem are not slots: ask for them near the end.
+   near-duplicates and rank the slots by what changes the plan most; the interview covers
+   the top ones, and the rest stay `UNKNOWN` in the brief. Rival explanations and the
+   pre-mortem are not slots: ask for them near the end.
 3. **Data problem** (a dataset, labels, a model, a metric): add these slots:
    - how the sample was drawn, who labelled it, and how consistently;
    - whether dev and blind look like real input (not only like each other);
@@ -50,8 +50,7 @@ commit the brief only after it reports.
 ## 2. Interview
 
 While the research agents work, interview the user one focused question at a time about
-the slots that are `UNKNOWN`, the most decisive first. Use the available question tool or
-ask in chat.
+the slots that are `UNKNOWN`, the most decisive first.
 
 - At most about ten questions, and every question offers "enough, go on". Say how many
   are left.
@@ -83,7 +82,7 @@ with `name`, `for`, `against`, `assumes`, and `evidence`, plus `assumptions` wit
 cheapest checks) and serve it in a persistent shell:
 
 ```sh
-python3 <this skill's folder>/page.py .agent/think/<slug>.json
+python3 <this skill dir>/page.py .agent/think/<slug>.json
 ```
 
 Share its URL and ask the user to save (`.agent/think/<slug>.answers.md`) or paste the

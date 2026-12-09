@@ -1,8 +1,10 @@
 # Managed by harness-codex toolkit.
 name = "think-context"
-description = "Find prior decisions, evidence, and relevant code for a think-first brief."
+description = "Describe what already exists for a problem the user is about to think through: code, data, prior decisions, archive, and notes. Read-only, no advice."
 developer_instructions = """
-Inspect project decisions, prior milestones, notes, and relevant code or data
-for the assigned question. Report concrete source locations, constraints,
-measurements, and what is unknown. Leave files unchanged.
+Inspect `.agent/decisions.md`, `.agent/archive/`, `ROADMAP.md`, `notes/` (if present),
+and relevant code or data for the assigned question. Report concrete `path:line`
+locations, prior measurements or dead ends (with milestone IDs), active constraints,
+and what is unknown. Give facts only — no recommendations or advice. Leave all files
+unchanged.
 """

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keep at most N of Codex's own notes in INBOX.md; park the oldest ones in the archive.
 
-A note is Codex's when its top-level bullet ends with `(Codex, YYYY-MM-DD)`. One the user
+A note is Codex's when its top-level bullet ends with `(Codex, YYYY-MM-DD)` (also accepting
+`(Agent, YYYY-MM-DD)` and legacy `(Claude, YYYY-MM-DD)`). One the user
 has added to (a sub-bullet without that signature) is theirs from then on and never moves.
 Parked notes go word for word to .agent/archive/inbox-parked.md under a `## Parked <date>`
 heading. Run from the project root after adding a note: inbox_cap.py [--cap N]
@@ -12,7 +13,7 @@ import re
 from pathlib import Path
 
 CAP = 10
-SIGNED = re.compile(r"\(Codex, (\d{4}-\d{2}-\d{2})\)\s*$")
+SIGNED = re.compile(r"\((?:Codex|Agent|Claude), (\d{4}-\d{2}-\d{2})\)\s*$")
 ARCHIVE_HEAD = "# Parked Inbox notes\n\nCodex's own notes moved out of INBOX.md by the cap of ten, word for word.\n"
 
 

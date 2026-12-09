@@ -15,9 +15,30 @@ in a persistent shell session and poll its output without blocking the turn. Nev
 signal a process you didn't start."""
 
 
+SKIP_SUBAGENT_TYPES = frozenset({
+    "milestone-evaluator",
+    "milestone-reviewer",
+    "think-context",
+    "think-research",
+    "research",
+    "explorer",
+})
+
+
 def installed() -> bool:
     heavy = shutil.which("heavy") or str(Path.home() / ".local" / "bin" / "heavy")
     return Path(heavy).is_file() and shutil.which("nvidia-smi") is not None
+
+
+def should_inject(event: dict) -> bool:
+    """Inject at SessionStart and for execution subagents; skip read-only/review/research subagents."""
+    name = event.get("hook_event_name")
+    if name == "SessionStart":
+        return True
+    if name != "SubagentStart":
+        return False
+    agent_type = str(event.get("agent_type") or "").strip().lower()
+    return agent_type not in SKIP_SUBAGENT_TYPES
 
 
 def main() -> int:
@@ -25,8 +46,8 @@ def main() -> int:
         event = json.load(sys.stdin)
     except ValueError:
         return 0
-    name = event.get("hook_event_name") if isinstance(event, dict) else None
-    if name in ("SessionStart", "SubagentStart") and installed():
+    if isinstance(event, dict) and should_inject(event) and installed():
+        name = event.get("hook_event_name")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": name, "additionalContext": NOTE}}))
     return 0
 

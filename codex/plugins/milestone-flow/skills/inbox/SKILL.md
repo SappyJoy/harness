@@ -1,25 +1,75 @@
 ---
 name: inbox
-description: Add or process notes in a milestone-flow project's INBOX.md when the user says "inbox", edits the Inbox, or steers an active milestone.
+description: Add notes to a milestone-flow project's INBOX.md or sort existing notes into ROADMAP.md, milestone files, and .agent/decisions.md. Use when the user says "inbox: …", "add to the inbox", "note for later", edits INBOX.md, or asks to process the Inbox or review comments.
 ---
 
 # Inbox
 
-Read the [layout reference](../../references/layout.md), then read `INBOX.md` and
-the active milestone before acting. A note is a short bullet under `## Notes`;
-preserve its wording unless the user asks to edit it. Add a user's note verbatim
-where possible. Mark Codex's own ideas `(Codex, YYYY-MM-DD)`; keep at most ten
-untouched Codex notes in the live Inbox. After adding one, run
-`python3 <plugin root>/scripts/inbox_cap.py` from the project root. It moves
-only older untouched Codex notes to `.agent/archive/inbox-parked.md`. Never
-move a user note or a Codex note the user has edited. Report any notes moved.
+First load the [layout reference](../../references/layout.md) (via the `layout` skill),
+unless it is already in this conversation.
 
-If the user supplied new steering during a run, incorporate it at the next safe
-step. A leading `!` makes it urgent after the current step. Turn actionable
-feedback into milestone Plan changes; record the user's lasting decisions in
-`.agent/decisions.md`. Remove a note only after its action is recorded or done.
-Later ideas stay in the Inbox until the user schedules them.
+With note text (e.g. `"inbox: …"`): **Add**. Without: **Sort**.
 
-If `git diff` shows concurrent user edits, preserve them. In a Git project, commit
-processed Inbox changes with the current work unless the user says otherwise.
-Report what was handled and what remains.
+## Add
+
+1. Split the text into separate top-level bullets, one per idea. Keep the user's words
+   verbatim (fix only obvious typos). Add sub-bullets only for details the user gave. Do
+   not add attribution to user-dictated notes.
+2. Append to `INBOX.md` (creating it from the template below if missing) without altering
+   existing notes.
+3. Do not act on the notes unless asked.
+4. Commit as `docs(inbox): …` (unless a `milestone-runner` is actively working in the
+   same checkout — then leave uncommitted for it to sort), and reply with one line per
+   note added.
+
+## Sort
+
+Act on what changes planned work; leave future ideas alone. For each note:
+
+- **Feedback, decision, answer to a question, or change to active/planned work:** update
+  the milestone file (`Result`, `Plan`) or `ROADMAP.md`, record lasting user decisions in
+  `.agent/decisions.md` (edited in place), then remove the note.
+- **Clear request for new work in this project:** add a properly sized milestone to `Next`
+  with its `.agent/milestones/` file, check gate spacing over all of `Next`, then remove
+  the note.
+- **Idea, "maybe", question for later, or anything unclear:** leave it untouched.
+
+Never rewrite, merge, or delete a note you have not acted on. Preserve any concurrent
+user edits shown by `git diff`. Commit as `docs(inbox): …` (or fold into the active
+milestone branch commit during Finish), then reply with:
+
+- **Acted on:** one line per note and what changed.
+- **Left:** count remaining; flag any that look done or stale without deleting them.
+
+## `INBOX.md`
+
+```markdown
+# Inbox
+
+Notes for later, from you or from the agent. Edit, delete or reorder them freely.
+The agent reads new notes when a milestone ends. Start a note with `!` to have it read
+sooner.
+
+- <note>
+  - <detail>
+- <note> (Codex, 2026-12-09)
+```
+
+- One top-level bullet per note; sub-bullets for detail.
+- User notes have no attribution. Agent-originated ideas end with `(Codex, YYYY-MM-DD)`
+  (legacy `(Agent, YYYY-MM-DD)` and `(Claude, YYYY-MM-DD)` are also recognized).
+- **Cap of ten agent notes:** keep at most ten untouched agent notes in live `INBOX.md`.
+  After adding an agent note, run `python3 <plugin_root>/scripts/inbox_cap.py`
+  ([inbox_cap.py](../../scripts/inbox_cap.py)) from the project root and commit its
+  changes with the note. It moves only the oldest untouched agent notes past ten, word
+  for word, to `.agent/archive/inbox-parked.md`. User notes and agent notes the user
+  added a sub-bullet to never move. Name any moved notes in your reply.
+- Uncommitted edits to `INBOX.md` are user steering, never stray changes, and never block
+  work.
+- A leading `!` marks an urgent note: handle it after the current step, not at milestone
+  Finish.
+- Remove a note only after acting on it, and list it under "Inbox notes I acted on" in
+  your next review or reply.
+
+External edits to `INBOX.md` are watched by the `inbox_watch.py` hook on `SessionStart`
+and `UserPromptSubmit` (zero `PostToolUse` overhead).

@@ -5,12 +5,25 @@
         "hooks": [
           {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/inbox_watch.py\"", "timeout": 10}
         ]
+      },
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/compaction_guard.py\"", "timeout": 10}
+        ]
       }
     ],
-    "PostToolUse": [
+    "UserPromptSubmit": [
       {
         "hooks": [
           {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/inbox_watch.py\"", "timeout": 10}
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/compaction_guard.py\"", "timeout": 10}
         ]
       }
     ],
@@ -18,7 +31,14 @@
       {
         "matcher": "^apply_patch$",
         "hooks": [
-          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/brief_gate.py\"", "timeout": 10}
+          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/brief_gate.py\"", "timeout": 10},
+          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/orchestrator_guard.py\"", "timeout": 10}
+        ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {"type": "command", "command": "python3 \"${PLUGIN_ROOT}/hooks/command_guard.py\"", "timeout": 10}
         ]
       }
     ]

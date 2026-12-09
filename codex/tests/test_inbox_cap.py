@@ -73,6 +73,15 @@ class ParkTest(unittest.TestCase):
                                capture_output=True, text=True).stdout
         self.assertEqual(found.strip(), str(self.archive))
 
+    def test_agent_and_legacy_claude_signatures_also_count(self):
+        body = (
+            "- Older agent idea (Agent, 2026-10-01)\n"
+            "- Legacy claude idea (Claude, 2026-10-02)\n"
+            + codex(3, "gamma")
+        )
+        moved = self.park(body, cap=2)
+        self.assertEqual(moved, ["- Older agent idea (Agent, 2026-10-01)"])
+
 
 if __name__ == "__main__":
     unittest.main()

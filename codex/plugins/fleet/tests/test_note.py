@@ -11,9 +11,12 @@ import fake  # noqa: E402
 NOTE = fake.SCRIPTS / "note.py"
 
 
-def note(event="SessionStart", **kw):
+def note(event="SessionStart", extra=None, **kw):
+    payload = {"hook_event_name": event}
+    if extra:
+        payload.update(extra)
     with fake.Sandbox(**kw) as box:
-        p = subprocess.run([sys.executable, str(NOTE)], input=json.dumps({"hook_event_name": event}),
+        p = subprocess.run([sys.executable, str(NOTE)], input=json.dumps(payload),
                            capture_output=True, text=True, env=box.env)
     return json.loads(p.stdout)["hookSpecificOutput"] if p.stdout else None
 
@@ -56,6 +59,14 @@ class NoteTest(unittest.TestCase):
 
     def test_a_runner_gets_the_note_too(self):
         self.assertEqual(note("SubagentStart")["hookEventName"], "SubagentStart")
+        self.assertEqual(
+            note("SubagentStart", extra={"agent_type": "milestone-runner"})["hookEventName"],
+            "SubagentStart",
+        )
+
+    def test_skips_readonly_and_research_subagents(self):
+        for role in ("milestone-evaluator", "milestone-reviewer", "think-context", "think-research", "research", "explorer"):
+            self.assertIsNone(note("SubagentStart", extra={"agent_type": role}), f"should skip {role}")
 
     def test_a_broken_list_is_said_not_hidden(self):
         self.assertIn("can't be read", note(fleet="[machines.x\n")["additionalContext"])

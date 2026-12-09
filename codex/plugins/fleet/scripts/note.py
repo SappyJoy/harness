@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""SessionStart and SubagentStart hook: a short note on the fleet, built from
-~/.config/fleet/fleet.toml (or FLEET_LIST). Standard library only, nothing Linux-only.
+"""SessionStart and SubagentStart (runners) hook: a short note on the fleet, built from
+~/.config/fleet/fleet.toml (or FLEET_LIST). Skips read-only/research/review subagents.
+Standard library only, nothing Linux-only.
 
 Input: the hook event as JSON on stdin. Output: hook JSON on stdout, or nothing.
 """
@@ -18,6 +19,25 @@ import fleet_list
 _PY_NAME = Path(sys.executable).name
 _PY_CMD = _PY_NAME if shutil.which(_PY_NAME) else sys.executable
 STATUS = f"{shlex.quote(_PY_CMD)} {shlex.quote(str(Path(__file__).resolve().with_name('fleet.py')))} status"
+SKIP_SUBAGENT_TYPES = frozenset({
+    "milestone-evaluator",
+    "milestone-reviewer",
+    "think-context",
+    "think-research",
+    "research",
+    "explorer",
+})
+
+
+def should_inject(event: dict) -> bool:
+    """Inject at SessionStart and for execution subagents; skip read-only/review/research subagents."""
+    name = event.get("hook_event_name")
+    if name == "SessionStart":
+        return True
+    if name != "SubagentStart":
+        return False
+    agent_type = str(event.get("agent_type") or "").strip().lower()
+    return agent_type not in SKIP_SUBAGENT_TYPES
 
 
 def specs(m) -> str:
@@ -82,13 +102,13 @@ def main() -> int:
         event = json.loads(raw)
     except (ValueError, UnicodeDecodeError, OSError):
         return 0
-    name = event.get("hook_event_name") if isinstance(event, dict) else None
-    if name not in ("SessionStart", "SubagentStart"):
+    if not isinstance(event, dict) or not should_inject(event):
         return 0
+    name = event.get("hook_event_name")
     try:
         fleet = fleet_list.load()
         hostname = fleet_list.this_hostname()
-        note = build(fleet, fleet.here(hostname), hostname, skill_name='fleet')
+        note = build(fleet, fleet.here(hostname), hostname, skill_name="fleet")
     except fleet_list.NotConfiguredError as e:
         note = unconfigured_note(e.expected_path, e.example_path)
     except (OSError, ValueError) as e:
